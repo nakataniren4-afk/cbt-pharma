@@ -1,0 +1,1003 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1420"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-title" content="CBT薬理"><title>CBT薬理カード</title><style>
+:root{color-scheme:dark;--bg:#0c1420;--panel:#172333;--line:#2b3b4d;--mint:#69ddc4;--orange:#ffbc79;--muted:#a5b5c6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fa;font:16px -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}main{max-width:550px;margin:auto;padding:24px 20px calc(26px + env(safe-area-inset-bottom))}header{display:flex;justify-content:space-between;align-items:center}h1{margin:5px 0 18px;font-size:32px}small,.muted{color:var(--muted)}.eyebrow{color:var(--mint);letter-spacing:2px;font-size:11px;font-weight:700}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:var(--panel);padding:13px;border-radius:13px}.metric b{display:block;font-size:23px;margin-top:6px}progress{width:100%;height:8px;accent-color:var(--mint);margin:15px 0}button,select,input{font:inherit}button,select{border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:12px;padding:12px;cursor:pointer}button:active{opacity:.75}button:disabled{opacity:.4;cursor:default}.primary{background:var(--mint);color:#0c1420;font-weight:700;border:0}.warn{color:var(--orange)}.row{display:flex;align-items:center;gap:10px;margin:12px 0}.row>*{flex:1}.check{display:flex;align-items:center;justify-content:flex-end;font-size:14px;white-space:nowrap}.card{background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:24px;margin:16px 0;min-height:220px}.card h2{font-size:clamp(25px,7vw,34px);line-height:1.25;margin:14px 0 22px;overflow-wrap:anywhere}.tag{color:var(--mint);font-weight:700;font-size:13px}.detail{border-top:1px solid var(--line);padding:13px 0 0;margin-top:13px;line-height:1.6}.detail b{font-size:12px;display:block;color:var(--mint);margin-bottom:3px}.detail:last-child b{color:var(--orange)}.reveal{width:100%;padding:22px}.seg[aria-pressed=true]{background:var(--mint);color:#0c1420}.footer{font-size:12px;color:var(--muted);line-height:1.6;margin-top:24px}a{color:var(--mint)}dialog{width:min(94vw,530px);max-height:80vh;background:var(--bg);color:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}dialog::backdrop{background:#0009}#search{width:100%;padding:12px;background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:10px}#list button{display:block;width:100%;text-align:left;margin:7px 0}#list small{display:block;margin-top:4px}#empty{padding:20px 0} [hidden]{display:none!important}</style><script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+window.OneSignalDeferred.push(async function(OneSignal){
+  const status=document.getElementById('pushStatus');
+  const on=document.getElementById('pushOn');
+  const off=document.getElementById('pushOff');
+  const url='https://nakataniren4-afk.github.io/cbt-pharma/';
+  try {
+    await OneSignal.init({
+      appId:'f2638f33-6175-4e03-a75b-5d82b94c48c1',
+      serviceWorkerPath:'cbt-pharma/push/onesignal/OneSignalSDKWorker.js',
+      serviceWorkerParam:{scope:'/cbt-pharma/push/onesignal/'},
+      autoResubscribe:true,
+      notifyButton:{enable:false},
+      welcomeNotification:{disable:true}
+    });
+    if(!OneSignal.Notifications.isPushSupported()){
+      status.textContent='この画面では通知を利用できません。ホーム画面に追加したアプリから起動してください。';return;
+    }
+    OneSignal.Notifications.setDefaultUrl(url);
+    const refresh=()=>{
+      const sub=OneSignal.User.PushSubscription;
+      const active=!!(sub.optedIn && sub.id && sub.token && OneSignal.Notifications.permission);
+      status.textContent=active?'通知登録済み：テスト通知を受信できます。':(typeof Notification!=='undefined'&&Notification.permission==='denied'?'通知が拒否されています。iPhoneの設定から通知を確認してください。':(OneSignal.Notifications.permission?'通知許可済み：購読登録を完了してください。':'通知は未登録です。通知を許可してください。'));
+      on.disabled=active;off.disabled=!sub.optedIn;
+    };
+    OneSignal.User.PushSubscription.addEventListener('change',refresh);
+    OneSignal.Notifications.addEventListener('permissionChange',refresh);
+    on.addEventListener('click',async()=>{
+      on.disabled=true;
+      try{
+        if(!OneSignal.Notifications.permission)await OneSignal.Notifications.requestPermission();
+        if(OneSignal.Notifications.permission)await OneSignal.User.PushSubscription.optIn();
+        refresh();
+      }catch(e){status.textContent='登録できませんでした：'+(e.message||e);on.disabled=false;}
+    });
+    off.addEventListener('click',async()=>{
+      try{await OneSignal.User.PushSubscription.optOut();refresh();}catch(e){status.textContent='停止できませんでした：'+(e.message||e);}
+    });
+    refresh();
+  }catch(e){status.textContent='通知サービスの接続に失敗しました：'+(e.message||e);}
+});
+window.addEventListener('load',()=>{setTimeout(()=>{const s=document.getElementById('pushStatus');if(s.textContent.startsWith('通知サービス接続中'))s.textContent='通知サービスに接続できません。通信状況を確認し、アプリを開き直してください。';},12000);});
+</script><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body><main><header><div><div class="eyebrow">CBT / PHARMACOLOGY</div><h1>薬理カード</h1></div><button id="library">薬剤一覧</button></header><div class="metrics"><div class="metric"><small>今日の復習</small><b id="today">0</b></div><div class="metric"><small>習得済み</small><b id="known">0</b></div><div class="metric"><small>苦手</small><b id="weak">0</b></div></div><progress id="progress" value="0" max="106"></progress><div class="row"><select id="category" aria-label="分野"></select><label class="check"><input type="checkbox" id="weakOnly">苦手のみ</label></div><div class="row"><button id="quiz" class="seg" aria-pressed="true">暗記テスト</button><button id="read" class="seg" aria-pressed="false">解説表示</button></div><section class="card" id="card" aria-live="polite"></section><div class="row" id="grades" hidden><button class="warn" id="hard">まだ苦手</button><button class="primary" id="easy">覚えた</button></div><div class="row"><button id="next">次の薬 →</button><button id="wall">壁紙画像を作成</button></div><section id="pushSettings" style="border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0;background:var(--panel)"><div class="tag">ロック画面通知</div><p id="pushStatus" role="status" class="muted" style="font-size:14px">通知サービス接続中…（オンライン接続が必要です）</p><div class="row"><button id="pushOn" class="primary" disabled>通知を許可</button><button id="pushOff" disabled>通知を停止</button></div><small>iPhoneではホーム画面のCBT薬理アイコンから起動してください。通知を有効にするとOneSignalに端末の通知購読情報が登録されます。学習記録は送信しません。</small></section><div class="footer">106薬剤・9分野の学習用データ。公式出題頻度を示すものではありません。記録は対応ブラウザ内に保存されます。<br>ロック画面用画像はiPhoneの写真に保存し、壁紙の写真シャッフルで「ロック時」を選択してください。<br><a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener">PMDAで電子添文を確認</a> · <a href="https://support.apple.com/ja-jp/102638" target="_blank" rel="noopener">壁紙の設定方法</a></div></main><dialog id="dialog"><div class="row"><h2 style="margin:0">薬剤一覧</h2><button id="close" style="flex:0">閉じる</button></div><input id="search" type="search" placeholder="薬剤名・分類・作用機序"><div id="list"></div></dialog><script>
+const drugs=[
+  {
+    "category": "自律神経",
+    "name": "アドレナリン",
+    "kind": "α・β受容体作動薬",
+    "mechanism": "α₁・α₂・β₁・β₂受容体刺激",
+    "indication": "アナフィラキシー、心停止",
+    "point": "頻脈・不整脈、α₁で血管収縮",
+    "id": 1
+  },
+  {
+    "category": "自律神経",
+    "name": "ノルアドレナリン",
+    "kind": "α優位の受容体作動薬",
+    "mechanism": "α₁・α₂・β₁受容体刺激",
+    "indication": "ショック時の昇圧",
+    "point": "末梢血管収縮、反射性徐脈",
+    "id": 2
+  },
+  {
+    "category": "自律神経",
+    "name": "フェニレフリン",
+    "kind": "α₁受容体作動薬",
+    "mechanism": "α₁刺激→血管収縮",
+    "indication": "低血圧、散瞳",
+    "point": "反射性徐脈",
+    "id": 3
+  },
+  {
+    "category": "自律神経",
+    "name": "クロニジン",
+    "kind": "α₂受容体作動薬",
+    "mechanism": "中枢α₂刺激→交感神経抑制",
+    "indication": "高血圧",
+    "point": "急な中止で反跳性高血圧",
+    "id": 4
+  },
+  {
+    "category": "自律神経",
+    "name": "ドブタミン",
+    "kind": "β₁優位作動薬",
+    "mechanism": "β₁刺激→心収縮力増強",
+    "indication": "急性心不全",
+    "point": "頻脈・不整脈",
+    "id": 5
+  },
+  {
+    "category": "自律神経",
+    "name": "サルブタモール",
+    "kind": "短時間作用型β₂作動薬",
+    "mechanism": "β₂刺激→cAMP増加→気管支拡張",
+    "indication": "喘息の気管支痙攣",
+    "point": "振戦、低K血症",
+    "id": 6
+  },
+  {
+    "category": "自律神経",
+    "name": "プラゾシン",
+    "kind": "α₁受容体遮断薬",
+    "mechanism": "α₁遮断→血管拡張",
+    "indication": "高血圧",
+    "point": "初回投与時の起立性低血圧",
+    "id": 7
+  },
+  {
+    "category": "自律神経",
+    "name": "タムスロシン",
+    "kind": "α₁遮断薬",
+    "mechanism": "α₁A優位に遮断→前立腺・尿道平滑筋弛緩",
+    "indication": "前立腺肥大症の排尿障害",
+    "point": "起立性低血圧、射精障害",
+    "id": 8
+  },
+  {
+    "category": "自律神経",
+    "name": "アトロピン",
+    "kind": "ムスカリン受容体遮断薬",
+    "mechanism": "M受容体を競合的に遮断",
+    "indication": "徐脈、有機リン中毒",
+    "point": "口渇、散瞳、尿閉",
+    "id": 9
+  },
+  {
+    "category": "自律神経",
+    "name": "ピロカルピン",
+    "kind": "ムスカリン受容体作動薬",
+    "mechanism": "M₃刺激→分泌促進・縮瞳",
+    "indication": "口腔乾燥、緑内障",
+    "point": "発汗、流涎",
+    "id": 10
+  },
+  {
+    "category": "自律神経",
+    "name": "ベタネコール",
+    "kind": "ムスカリン受容体作動薬",
+    "mechanism": "膀胱排尿筋・消化管平滑筋収縮",
+    "indication": "低緊張性膀胱など",
+    "point": "下痢、気管支収縮",
+    "id": 11
+  },
+  {
+    "category": "自律神経",
+    "name": "ネオスチグミン",
+    "kind": "可逆的AChE阻害薬",
+    "mechanism": "ACh分解阻害→神経筋伝達増強",
+    "indication": "筋弛緩薬の拮抗など",
+    "point": "第四級アンモニウム、BBB通過しにくい",
+    "id": 12
+  },
+  {
+    "category": "自律神経",
+    "name": "スコポラミン",
+    "kind": "ムスカリン受容体遮断薬",
+    "mechanism": "中枢・末梢M受容体遮断",
+    "indication": "鎮痙など",
+    "point": "眠気、口渇、中枢作用",
+    "id": 13
+  },
+  {
+    "category": "自律神経",
+    "name": "ロクロニウム",
+    "kind": "非脱分極性筋弛緩薬",
+    "mechanism": "Nm受容体の競合遮断",
+    "indication": "全身麻酔時の筋弛緩",
+    "point": "スガマデクスで拮抗可能",
+    "id": 14
+  },
+  {
+    "category": "自律神経",
+    "name": "スキサメトニウム",
+    "kind": "脱分極性筋弛緩薬",
+    "mechanism": "Nm刺激→持続脱分極",
+    "indication": "気管挿管時の筋弛緩",
+    "point": "高K血症、悪性高熱",
+    "id": 15
+  },
+  {
+    "category": "循環器",
+    "name": "プロプラノロール",
+    "kind": "非選択的β遮断薬",
+    "mechanism": "β₁・β₂受容体遮断",
+    "indication": "高血圧、頻脈性不整脈",
+    "point": "気管支喘息に禁忌、徐脈",
+    "id": 16
+  },
+  {
+    "category": "循環器",
+    "name": "ビソプロロール",
+    "kind": "β₁選択的遮断薬",
+    "mechanism": "心臓β₁遮断→心拍・収縮力低下",
+    "indication": "高血圧、慢性心不全",
+    "point": "徐脈、選択性は絶対でない",
+    "id": 17
+  },
+  {
+    "category": "循環器",
+    "name": "カルベジロール",
+    "kind": "α₁・β遮断薬",
+    "mechanism": "α₁・β₁・β₂遮断",
+    "indication": "慢性心不全、高血圧",
+    "point": "徐脈、低血圧",
+    "id": 18
+  },
+  {
+    "category": "循環器",
+    "name": "アムロジピン",
+    "kind": "ジヒドロピリジン系Ca拮抗薬",
+    "mechanism": "血管平滑筋L型Ca²⁺チャネル遮断",
+    "indication": "高血圧、狭心症",
+    "point": "末梢浮腫",
+    "id": 19
+  },
+  {
+    "category": "循環器",
+    "name": "ベラパミル",
+    "kind": "非DHP系Ca拮抗薬",
+    "mechanism": "L型Ca²⁺チャネル遮断→房室伝導抑制",
+    "indication": "上室性頻脈など",
+    "point": "徐脈、便秘",
+    "id": 20
+  },
+  {
+    "category": "循環器",
+    "name": "エナラプリル",
+    "kind": "ACE阻害薬",
+    "mechanism": "Ang II生成低下・ブラジキニン分解抑制",
+    "indication": "高血圧、心不全",
+    "point": "空咳、高K血症、血管浮腫",
+    "id": 21
+  },
+  {
+    "category": "循環器",
+    "name": "ロサルタン",
+    "kind": "ARB",
+    "mechanism": "AT₁受容体遮断",
+    "indication": "高血圧など",
+    "point": "高K血症、妊娠中禁忌",
+    "id": 22
+  },
+  {
+    "category": "循環器",
+    "name": "ニトログリセリン",
+    "kind": "硝酸薬",
+    "mechanism": "NO→可溶性GC→cGMP増加",
+    "indication": "狭心症",
+    "point": "頭痛、低血圧、PDE5阻害薬併用禁忌",
+    "id": 23
+  },
+  {
+    "category": "循環器",
+    "name": "ジゴキシン",
+    "kind": "強心配糖体",
+    "mechanism": "Na⁺/K⁺-ATPase阻害→細胞内Ca²⁺増加",
+    "indication": "心不全、心房細動の心拍数調節",
+    "point": "低K血症で中毒リスク増加",
+    "id": 24
+  },
+  {
+    "category": "循環器",
+    "name": "アミオダロン",
+    "kind": "主にIII群抗不整脈薬",
+    "mechanism": "K⁺チャネルなどを遮断→活動電位延長",
+    "indication": "重症不整脈",
+    "point": "間質性肺炎、甲状腺障害",
+    "id": 25
+  },
+  {
+    "category": "循環器",
+    "name": "リドカイン",
+    "kind": "Ib群抗不整脈薬・局所麻酔薬",
+    "mechanism": "電位依存性Na⁺チャネル遮断",
+    "indication": "心室性不整脈、局所麻酔",
+    "point": "中枢神経毒性、アミド型",
+    "id": 26
+  },
+  {
+    "category": "循環器",
+    "name": "フロセミド",
+    "kind": "ループ利尿薬",
+    "mechanism": "ヘンレ上行脚のNKCC2阻害",
+    "indication": "浮腫、心不全",
+    "point": "低K血症、聴覚障害",
+    "id": 27
+  },
+  {
+    "category": "循環器",
+    "name": "ヒドロクロロチアジド",
+    "kind": "チアジド系利尿薬",
+    "mechanism": "遠位尿細管のNCC阻害",
+    "indication": "高血圧、浮腫",
+    "point": "低K血症、高尿酸血症",
+    "id": 28
+  },
+  {
+    "category": "循環器",
+    "name": "スピロノラクトン",
+    "kind": "K保持性利尿薬",
+    "mechanism": "ミネラルコルチコイド受容体遮断",
+    "indication": "心不全、高アルドステロン症",
+    "point": "高K血症、女性化乳房",
+    "id": 29
+  },
+  {
+    "category": "循環器",
+    "name": "アセタゾラミド",
+    "kind": "炭酸脱水酵素阻害薬",
+    "mechanism": "近位尿細管でHCO₃⁻再吸収抑制",
+    "indication": "緑内障など",
+    "point": "代謝性アシドーシス、低K血症",
+    "id": 30
+  },
+  {
+    "category": "中枢神経",
+    "name": "ジアゼパム",
+    "kind": "ベンゾジアゼピン系",
+    "mechanism": "GABA_A受容体の正のアロステリック調節",
+    "indication": "不安、けいれん",
+    "point": "Cl⁻チャネル開口頻度増加、依存",
+    "id": 31
+  },
+  {
+    "category": "中枢神経",
+    "name": "ゾルピデム",
+    "kind": "非ベンゾジアゼピン系睡眠薬",
+    "mechanism": "GABA_A受容体のα₁含有型に優位に作用",
+    "indication": "不眠症",
+    "point": "健忘、眠気、依存",
+    "id": 32
+  },
+  {
+    "category": "中枢神経",
+    "name": "フルマゼニル",
+    "kind": "ベンゾジアゼピン拮抗薬",
+    "mechanism": "GABA_A受容体のBZ結合部位を競合遮断",
+    "indication": "BZ系薬の鎮静解除など",
+    "point": "依存患者では離脱・けいれんに注意",
+    "id": 33
+  },
+  {
+    "category": "中枢神経",
+    "name": "ハロペリドール",
+    "kind": "定型抗精神病薬",
+    "mechanism": "主にD₂受容体遮断",
+    "indication": "統合失調症",
+    "point": "錐体外路症状、高プロラクチン血症",
+    "id": 34
+  },
+  {
+    "category": "中枢神経",
+    "name": "リスペリドン",
+    "kind": "非定型抗精神病薬",
+    "mechanism": "D₂・5-HT₂A受容体遮断",
+    "indication": "統合失調症など",
+    "point": "高プロラクチン血症、錐体外路症状",
+    "id": 35
+  },
+  {
+    "category": "中枢神経",
+    "name": "アリピプラゾール",
+    "kind": "非定型抗精神病薬",
+    "mechanism": "D₂・5-HT₁A部分作動、5-HT₂A遮断",
+    "indication": "統合失調症など",
+    "point": "アカシジア",
+    "id": 36
+  },
+  {
+    "category": "中枢神経",
+    "name": "セルトラリン",
+    "kind": "SSRI",
+    "mechanism": "セロトニントランスポーター阻害",
+    "indication": "うつ病など",
+    "point": "悪心、セロトニン症候群",
+    "id": 37
+  },
+  {
+    "category": "中枢神経",
+    "name": "デュロキセチン",
+    "kind": "SNRI",
+    "mechanism": "SERT・NET阻害",
+    "indication": "うつ病、神経障害性疼痛など",
+    "point": "悪心、セロトニン症候群",
+    "id": 38
+  },
+  {
+    "category": "中枢神経",
+    "name": "アミトリプチリン",
+    "kind": "三環系抗うつ薬",
+    "mechanism": "SERT・NET阻害",
+    "indication": "うつ病、末梢性神経障害性疼痛",
+    "point": "抗コリン作用、心毒性",
+    "id": 39
+  },
+  {
+    "category": "中枢神経",
+    "name": "ミルタザピン",
+    "kind": "NaSSA",
+    "mechanism": "中枢α₂遮断→NA・5-HT放出促進",
+    "indication": "うつ病",
+    "point": "眠気、体重増加",
+    "id": 40
+  },
+  {
+    "category": "中枢神経",
+    "name": "炭酸リチウム",
+    "kind": "気分安定薬",
+    "mechanism": "細胞内情報伝達系に作用（機序は未解明部分あり）",
+    "indication": "躁病・躁状態",
+    "point": "治療域が狭い、腎・甲状腺障害",
+    "id": 41
+  },
+  {
+    "category": "中枢神経",
+    "name": "レボドパ",
+    "kind": "ドパミン前駆体",
+    "mechanism": "BBB通過後、脱炭酸されドパミンに",
+    "indication": "パーキンソン病",
+    "point": "wearing-off、ジスキネジア",
+    "id": 42
+  },
+  {
+    "category": "中枢神経",
+    "name": "セレギリン",
+    "kind": "MAO-B阻害薬",
+    "mechanism": "脳内ドパミン分解抑制",
+    "indication": "パーキンソン病",
+    "point": "併用薬に注意、セロトニン症候群",
+    "id": 43
+  },
+  {
+    "category": "中枢神経",
+    "name": "ドネペジル",
+    "kind": "AChE阻害薬",
+    "mechanism": "中枢AChの分解抑制",
+    "indication": "アルツハイマー型認知症など",
+    "point": "悪心、徐脈",
+    "id": 44
+  },
+  {
+    "category": "中枢神経",
+    "name": "メマンチン",
+    "kind": "NMDA受容体拮抗薬",
+    "mechanism": "電位依存性のNMDAチャネル阻害",
+    "indication": "アルツハイマー型認知症",
+    "point": "めまい",
+    "id": 45
+  },
+  {
+    "category": "中枢神経",
+    "name": "カルバマゼピン",
+    "kind": "抗てんかん薬",
+    "mechanism": "電位依存性Na⁺チャネル抑制",
+    "indication": "部分発作、三叉神経痛など",
+    "point": "CYP誘導、低Na血症、重症薬疹",
+    "id": 46
+  },
+  {
+    "category": "中枢神経",
+    "name": "フェニトイン",
+    "kind": "抗てんかん薬",
+    "mechanism": "電位依存性Na⁺チャネル抑制",
+    "indication": "てんかん発作",
+    "point": "歯肉増殖、非線形薬物動態",
+    "id": 47
+  },
+  {
+    "category": "中枢神経",
+    "name": "バルプロ酸",
+    "kind": "抗てんかん薬",
+    "mechanism": "GABA作用増強・Na⁺チャネル抑制など",
+    "indication": "てんかん、躁状態など",
+    "point": "肝障害、催奇形性",
+    "id": 48
+  },
+  {
+    "category": "中枢神経",
+    "name": "レベチラセタム",
+    "kind": "抗てんかん薬",
+    "mechanism": "シナプス小胞タンパク質SV2Aに結合",
+    "indication": "てんかん",
+    "point": "眠気、易刺激性",
+    "id": 49
+  },
+  {
+    "category": "中枢神経",
+    "name": "チザニジン",
+    "kind": "中枢性筋弛緩薬",
+    "mechanism": "α₂受容体刺激→脊髄多シナプス反射抑制",
+    "indication": "筋緊張・痙性麻痺",
+    "point": "眠気、低血圧、CYP1A2阻害薬に注意",
+    "id": 50
+  },
+  {
+    "category": "中枢神経",
+    "name": "バクロフェン",
+    "kind": "中枢性筋弛緩薬",
+    "mechanism": "GABA_B受容体作動",
+    "indication": "痙性麻痺",
+    "point": "眠気、急な中止で離脱症状",
+    "id": 51
+  },
+  {
+    "category": "血液",
+    "name": "アスピリン",
+    "kind": "抗血小板薬・NSAID",
+    "mechanism": "血小板COX-1不可逆阻害→TXA₂低下",
+    "indication": "血栓性疾患の再発予防など",
+    "point": "出血、消化管障害",
+    "id": 52
+  },
+  {
+    "category": "血液",
+    "name": "クロピドグレル",
+    "kind": "抗血小板薬",
+    "mechanism": "活性代謝物がP2Y₁₂受容体を不可逆遮断",
+    "indication": "血栓性疾患",
+    "point": "出血、CYP2C19による活性化",
+    "id": 53
+  },
+  {
+    "category": "血液",
+    "name": "ワルファリン",
+    "kind": "ビタミンK拮抗薬",
+    "mechanism": "VKORC1阻害→II・VII・IX・X因子活性化低下",
+    "indication": "血栓塞栓症",
+    "point": "PT-INRで管理、納豆などに注意",
+    "id": 54
+  },
+  {
+    "category": "血液",
+    "name": "ヘパリン",
+    "kind": "抗凝固薬",
+    "mechanism": "アンチトロンビンを介しIIa・Xa阻害",
+    "indication": "血栓塞栓症",
+    "point": "APTTで管理（未分画）、HIT",
+    "id": 55
+  },
+  {
+    "category": "血液",
+    "name": "ダビガトラン",
+    "kind": "直接トロンビン阻害薬",
+    "mechanism": "IIaを直接阻害",
+    "indication": "非弁膜症性心房細動の塞栓予防",
+    "point": "出血、イダルシズマブで中和",
+    "id": 56
+  },
+  {
+    "category": "血液",
+    "name": "リバーロキサバン",
+    "kind": "直接Xa阻害薬",
+    "mechanism": "活性化第X因子を直接阻害",
+    "indication": "血栓塞栓症",
+    "point": "出血、PT-INRによる通常の用量調節はしない",
+    "id": 57
+  },
+  {
+    "category": "血液",
+    "name": "アルテプラーゼ",
+    "kind": "血栓溶解薬",
+    "mechanism": "プラスミノーゲン→プラスミン",
+    "indication": "適応条件を満たす急性期脳梗塞など",
+    "point": "出血、抗凝固薬とは異なる",
+    "id": 58
+  },
+  {
+    "category": "血液",
+    "name": "エポエチン アルファ",
+    "kind": "造血刺激薬",
+    "mechanism": "EPO受容体刺激→赤血球産生",
+    "indication": "腎性貧血など",
+    "point": "血圧上昇、血栓症",
+    "id": 59
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "インスリン",
+    "kind": "インスリン製剤",
+    "mechanism": "受容体型チロシンキナーゼ刺激",
+    "indication": "糖尿病",
+    "point": "低血糖、低K血症",
+    "id": 60
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "メトホルミン",
+    "kind": "ビグアナイド薬",
+    "mechanism": "主に肝糖新生抑制",
+    "indication": "2型糖尿病",
+    "point": "乳酸アシドーシス、消化器症状",
+    "id": 61
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "グリメピリド",
+    "kind": "SU薬",
+    "mechanism": "膵β細胞K_ATPチャネル閉鎖→インスリン分泌",
+    "indication": "2型糖尿病",
+    "point": "低血糖、体重増加",
+    "id": 62
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "シタグリプチン",
+    "kind": "DPP-4阻害薬",
+    "mechanism": "内因性インクレチン分解抑制",
+    "indication": "2型糖尿病",
+    "point": "単剤で低血糖は比較的少ない",
+    "id": 63
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "エンパグリフロジン",
+    "kind": "SGLT2阻害薬",
+    "mechanism": "近位尿細管でグルコース再吸収抑制",
+    "indication": "糖尿病、心不全など",
+    "point": "性器感染、脱水、ケトアシドーシス",
+    "id": 64
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "セマグルチド",
+    "kind": "GLP-1受容体作動薬",
+    "mechanism": "糖依存性インスリン分泌促進、胃排出遅延",
+    "indication": "2型糖尿病など",
+    "point": "悪心・嘔吐",
+    "id": 65
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "ピオグリタゾン",
+    "kind": "チアゾリジン薬",
+    "mechanism": "PPARγ活性化→インスリン抵抗性改善",
+    "indication": "2型糖尿病",
+    "point": "浮腫、心不全悪化",
+    "id": 66
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "アカルボース",
+    "kind": "α-グルコシダーゼ阻害薬",
+    "mechanism": "小腸糖質分解抑制→食後血糖上昇抑制",
+    "indication": "糖尿病",
+    "point": "低血糖時はブドウ糖を使用",
+    "id": 67
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "アトルバスタチン",
+    "kind": "スタチン",
+    "mechanism": "HMG-CoA還元酵素阻害→LDL受容体増加",
+    "indication": "脂質異常症",
+    "point": "横紋筋融解症",
+    "id": 68
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "エゼチミブ",
+    "kind": "小腸コレステロール吸収阻害薬",
+    "mechanism": "NPC1L1阻害",
+    "indication": "脂質異常症",
+    "point": "肝機能障害など",
+    "id": 69
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "フェノフィブラート",
+    "kind": "フィブラート系",
+    "mechanism": "PPARα活性化→TG低下",
+    "indication": "脂質異常症",
+    "point": "筋障害、肝障害",
+    "id": 70
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "アロプリノール",
+    "kind": "キサンチンオキシダーゼ阻害薬",
+    "mechanism": "尿酸産生抑制",
+    "indication": "高尿酸血症",
+    "point": "重症薬疹、アザチオプリンとの相互作用",
+    "id": 71
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "チアマゾール",
+    "kind": "抗甲状腺薬",
+    "mechanism": "甲状腺ペルオキシダーゼ阻害",
+    "indication": "甲状腺機能亢進症",
+    "point": "無顆粒球症",
+    "id": 72
+  },
+  {
+    "category": "内分泌・代謝",
+    "name": "レボチロキシン",
+    "kind": "甲状腺ホルモン製剤",
+    "mechanism": "T₄補充→一部T₃に変換",
+    "indication": "甲状腺機能低下症",
+    "point": "過量で頻脈、動悸",
+    "id": 73
+  },
+  {
+    "category": "消化器・呼吸器",
+    "name": "オメプラゾール",
+    "kind": "PPI",
+    "mechanism": "胃壁細胞H⁺/K⁺-ATPase不可逆阻害",
+    "indication": "胃潰瘍、逆流性食道炎",
+    "point": "酸性環境で活性化",
+    "id": 74
+  },
+  {
+    "category": "消化器・呼吸器",
+    "name": "ファモチジン",
+    "kind": "H₂受容体遮断薬",
+    "mechanism": "胃壁細胞H₂遮断→胃酸分泌抑制",
+    "indication": "胃潰瘍など",
+    "point": "腎機能低下時は用量注意",
+    "id": 75
+  },
+  {
+    "category": "消化器・呼吸器",
+    "name": "メトクロプラミド",
+    "kind": "消化管運動改善・制吐薬",
+    "mechanism": "D₂遮断、5-HT₄作動など",
+    "indication": "悪心・嘔吐など",
+    "point": "錐体外路症状",
+    "id": 76
+  },
+  {
+    "category": "消化器・呼吸器",
+    "name": "オンダンセトロン",
+    "kind": "5-HT₃受容体遮断薬",
+    "mechanism": "迷走神経求心路などの5-HT₃遮断",
+    "indication": "抗がん薬による悪心・嘔吐",
+    "point": "便秘、QT延長",
+    "id": 77
+  },
+  {
+    "category": "消化器・呼吸器",
+    "name": "ロペラミド",
+    "kind": "止瀉薬",
+    "mechanism": "末梢μオピオイド受容体刺激",
+    "indication": "下痢",
+    "point": "便秘、感染性下痢では注意",
+    "id": 78
+  },
+  {
+    "category": "消化器・呼吸器",
+    "name": "モンテルカスト",
+    "kind": "ロイコトリエン受容体拮抗薬",
+    "mechanism": "CysLT₁受容体遮断",
+    "indication": "喘息、アレルギー性鼻炎",
+    "point": "急性発作の救急薬ではない",
+    "id": 79
+  },
+  {
+    "category": "消化器・呼吸器",
+    "name": "チオトロピウム",
+    "kind": "長時間作用型抗コリン薬",
+    "mechanism": "気道M₃遮断→気管支拡張",
+    "indication": "COPD、喘息の維持療法など",
+    "point": "口渇、尿閉",
+    "id": 80
+  },
+  {
+    "category": "消化器・呼吸器",
+    "name": "テオフィリン",
+    "kind": "キサンチン誘導体",
+    "mechanism": "PDE阻害、アデノシン受容体拮抗など",
+    "indication": "喘息、COPDなど",
+    "point": "治療域が狭い、けいれん・不整脈",
+    "id": 81
+  },
+  {
+    "category": "炎症・免疫",
+    "name": "プレドニゾロン",
+    "kind": "糖質コルチコイド",
+    "mechanism": "細胞内GR→炎症関連遺伝子発現調節",
+    "indication": "炎症・自己免疫疾患",
+    "point": "感染、骨粗鬆症、高血糖",
+    "id": 82
+  },
+  {
+    "category": "炎症・免疫",
+    "name": "セレコキシブ",
+    "kind": "選択的COX-2阻害薬",
+    "mechanism": "COX-2阻害→PG合成低下",
+    "indication": "関節炎などの疼痛",
+    "point": "心血管系リスク、腎障害",
+    "id": 83
+  },
+  {
+    "category": "炎症・免疫",
+    "name": "アセトアミノフェン",
+    "kind": "解熱鎮痛薬",
+    "mechanism": "主に中枢で解熱鎮痛作用（詳細機序未解明）",
+    "indication": "発熱、疼痛",
+    "point": "過量で肝障害、N-アセチルシステイン",
+    "id": 84
+  },
+  {
+    "category": "炎症・免疫",
+    "name": "メトトレキサート",
+    "kind": "葉酸代謝拮抗薬",
+    "mechanism": "DHFR阻害など（RAでは抗炎症作用も）",
+    "indication": "関節リウマチ、悪性腫瘍",
+    "point": "骨髄抑制、間質性肺炎、週単位投与に注意（RA）",
+    "id": 85
+  },
+  {
+    "category": "炎症・免疫",
+    "name": "タクロリムス",
+    "kind": "カルシニューリン阻害薬",
+    "mechanism": "FKBP12と結合→NFAT活性化・IL-2産生抑制",
+    "indication": "移植免疫抑制など",
+    "point": "腎障害、CYP3A相互作用",
+    "id": 86
+  },
+  {
+    "category": "炎症・免疫",
+    "name": "フェキソフェナジン",
+    "kind": "第2世代H₁受容体拮抗薬",
+    "mechanism": "末梢H₁受容体作用を抑制",
+    "indication": "アレルギー性鼻炎、蕁麻疹",
+    "point": "眠気が比較的少ない",
+    "id": 87
+  },
+  {
+    "category": "感染症",
+    "name": "アモキシシリン",
+    "kind": "ペニシリン系",
+    "mechanism": "PBP阻害→細胞壁合成阻害",
+    "indication": "感受性菌感染症",
+    "point": "アレルギー、下痢",
+    "id": 88
+  },
+  {
+    "category": "感染症",
+    "name": "セフトリアキソン",
+    "kind": "第3世代セフェム系",
+    "mechanism": "PBP阻害→細胞壁合成阻害",
+    "indication": "感受性菌感染症",
+    "point": "胆泥、アレルギー",
+    "id": 89
+  },
+  {
+    "category": "感染症",
+    "name": "メロペネム",
+    "kind": "カルバペネム系",
+    "mechanism": "PBP阻害→細胞壁合成阻害",
+    "indication": "重症細菌感染症など",
+    "point": "バルプロ酸との併用禁忌",
+    "id": 90
+  },
+  {
+    "category": "感染症",
+    "name": "バンコマイシン",
+    "kind": "グリコペプチド系",
+    "mechanism": "D-Ala-D-Ala結合→細胞壁合成阻害",
+    "indication": "MRSA感染症など",
+    "point": "腎障害、注入時反応",
+    "id": 91
+  },
+  {
+    "category": "感染症",
+    "name": "ゲンタマイシン",
+    "kind": "アミノグリコシド系",
+    "mechanism": "30Sリボソームに結合→翻訳誤読",
+    "indication": "感受性菌感染症",
+    "point": "腎毒性、耳毒性",
+    "id": 92
+  },
+  {
+    "category": "感染症",
+    "name": "ドキシサイクリン",
+    "kind": "テトラサイクリン系",
+    "mechanism": "30SへのアミノアシルtRNA結合阻害",
+    "indication": "感受性菌感染症",
+    "point": "金属イオンとキレート、光線過敏",
+    "id": 93
+  },
+  {
+    "category": "感染症",
+    "name": "クラリスロマイシン",
+    "kind": "マクロライド系",
+    "mechanism": "50Sリボソームに結合→タンパク質合成阻害",
+    "indication": "感受性菌感染症",
+    "point": "CYP3A阻害、QT延長",
+    "id": 94
+  },
+  {
+    "category": "感染症",
+    "name": "レボフロキサシン",
+    "kind": "ニューキノロン系",
+    "mechanism": "DNAジャイレース・トポイソメラーゼIV阻害",
+    "indication": "感受性菌感染症",
+    "point": "腱障害、金属イオンとキレート",
+    "id": 95
+  },
+  {
+    "category": "感染症",
+    "name": "リファンピシン",
+    "kind": "抗結核薬",
+    "mechanism": "DNA依存性RNAポリメラーゼ阻害",
+    "indication": "結核など",
+    "point": "CYP誘導、体液の赤橙色化",
+    "id": 96
+  },
+  {
+    "category": "感染症",
+    "name": "アシクロビル",
+    "kind": "抗ヘルペス薬",
+    "mechanism": "ウイルスTKで活性化→DNAポリメラーゼ阻害",
+    "indication": "ヘルペスウイルス感染症",
+    "point": "腎障害、脱水に注意",
+    "id": 97
+  },
+  {
+    "category": "感染症",
+    "name": "フルコナゾール",
+    "kind": "アゾール系抗真菌薬",
+    "mechanism": "真菌14α脱メチル化酵素阻害→エルゴステロール低下",
+    "indication": "感受性真菌感染症",
+    "point": "CYP阻害、肝障害",
+    "id": 98
+  },
+  {
+    "category": "感染症",
+    "name": "オセルタミビル",
+    "kind": "抗インフルエンザ薬",
+    "mechanism": "ノイラミニダーゼ阻害",
+    "indication": "インフルエンザ",
+    "point": "ウイルス粒子放出を抑制",
+    "id": 99
+  },
+  {
+    "category": "腫瘍",
+    "name": "シスプラチン",
+    "kind": "白金製剤",
+    "mechanism": "DNA架橋形成→複製阻害",
+    "indication": "各種悪性腫瘍",
+    "point": "腎障害、悪心・嘔吐、耳毒性",
+    "id": 100
+  },
+  {
+    "category": "腫瘍",
+    "name": "フルオロウラシル",
+    "kind": "代謝拮抗薬",
+    "mechanism": "FdUMPがチミジル酸合成酵素阻害、RNA作用も",
+    "indication": "各種悪性腫瘍",
+    "point": "骨髄抑制、下痢、口内炎",
+    "id": 101
+  },
+  {
+    "category": "腫瘍",
+    "name": "パクリタキセル",
+    "kind": "タキサン系",
+    "mechanism": "微小管安定化→脱重合阻害",
+    "indication": "各種悪性腫瘍",
+    "point": "末梢神経障害、骨髄抑制",
+    "id": 102
+  },
+  {
+    "category": "腫瘍",
+    "name": "ビンクリスチン",
+    "kind": "ビンカアルカロイド",
+    "mechanism": "チューブリン結合→微小管重合阻害",
+    "indication": "血液悪性腫瘍など",
+    "point": "末梢神経障害、便秘",
+    "id": 103
+  },
+  {
+    "category": "腫瘍",
+    "name": "イマチニブ",
+    "kind": "チロシンキナーゼ阻害薬",
+    "mechanism": "BCR-ABL・KITなど阻害",
+    "indication": "慢性骨髄性白血病、GISTなど",
+    "point": "浮腫、骨髄抑制",
+    "id": 104
+  },
+  {
+    "category": "腫瘍",
+    "name": "タモキシフェン",
+    "kind": "SERM",
+    "mechanism": "乳腺でエストロゲン受容体拮抗",
+    "indication": "ホルモン受容体陽性乳癌",
+    "point": "血栓症、子宮内膜癌リスク",
+    "id": 105
+  },
+  {
+    "category": "腫瘍",
+    "name": "ニボルマブ",
+    "kind": "免疫チェックポイント阻害薬",
+    "mechanism": "PD-1遮断→T細胞抑制解除",
+    "indication": "各種悪性腫瘍",
+    "point": "免疫関連有害事象（irAE）",
+    "id": 106
+  }
+];const $=id=>document.getElementById(id);let state={known:[],weak:[],day:'',count:0};try{state={...state,...JSON.parse(localStorage.getItem('cbt-pharma-v1')||'{}')}}catch(e){}let current=null,mode='quiz',revealed=false,category='全分野';const weakOnly=$('weakOnly');function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}function persist(){try{localStorage.setItem('cbt-pharma-v1',JSON.stringify(state))}catch(e){}}function resetDay(){if(state.day!==today()){state.day=today();state.count=0;persist()}}function pool(){return drugs.filter(d=>(category==='全分野'||d.category===category)&&(!weakOnly.checked||state.weak.includes(d.id)))}function next(){const p=pool(),q=p.filter(d=>d.id!==current?.id);current=q.length?q[Math.floor(Math.random()*q.length)]:p[0]||null;revealed=false;render()}function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function render(){resetDay();$('today').textContent=state.count;$('known').textContent=state.known.length+'/'+drugs.length;$('weak').textContent=state.weak.length;$('progress').max=drugs.length;$('progress').value=state.known.length;let d=current,show=mode==='read'||revealed;$('grades').hidden=!d||!show;$('wall').disabled=!d;$('quiz').setAttribute('aria-pressed',mode==='quiz');$('read').setAttribute('aria-pressed',mode==='read');if(!d){$('card').innerHTML='<div id="empty">対象の薬がありません。<br>分野・苦手フィルターを変更してください。</div>';return}$('card').innerHTML='<div class="tag">'+escapeHTML(d.category)+'　/　'+String(d.id).padStart(3,'0')+'</div><h2>'+escapeHTML(d.name)+'</h2>'+(show?[['薬効分類',d.kind],['作用機序',d.mechanism],['代表的適応',d.indication],['CBTポイント',d.point]].map(([l,v])=>'<div class="detail"><b>'+l+'</b>'+escapeHTML(v)+'</div>').join(''):'<button id="reveal" class="reveal">答えを表示</button>');if($('reveal'))$('reveal').onclick=()=>{revealed=true;render()}}
+function grade(ok){if(!current)return;const id=current.id;state.weak=state.weak.filter(x=>x!==id);state.known=state.known.filter(x=>x!==id);(ok?state.known:state.weak).push(id);resetDay();state.count++;persist();next()}for(const c of ['全分野',...new Set(drugs.map(d=>d.category))])$('category').add(new Option(c,c));$('category').onchange=e=>{category=e.target.value;next()};weakOnly.onchange=next;$('quiz').onclick=()=>{mode='quiz';revealed=false;render()};$('read').onclick=()=>{mode='read';render()};$('next').onclick=next;$('hard').onclick=()=>grade(false);$('easy').onclick=()=>grade(true);function list(){let q=$('search').value.toLowerCase();$('list').replaceChildren();for(let d of drugs.filter(d=>[d.name,d.kind,d.mechanism,d.category].some(v=>v.toLowerCase().includes(q)))){let b=document.createElement('button');b.innerHTML=escapeHTML(d.name)+'<small>'+escapeHTML(d.kind)+'</small>';b.onclick=()=>{category='全分野';$('category').value=category;weakOnly.checked=false;current=d;revealed=true;$('dialog').close();render()};$('list').append(b)}}$('library').onclick=()=>{$('dialog').showModal();list()};$('search').oninput=list;$('close').onclick=()=>$('dialog').close();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('dialog').open)next()});
+$('wall').onclick=()=>{let d=current;if(!d)return;let c=document.createElement('canvas');c.width=1206;c.height=2622;let x=c.getContext('2d');x.fillStyle='#0c1420';x.fillRect(0,0,c.width,c.height);function wrap(text,size,y,color,weight='500'){x.font=weight+' '+size+'px -apple-system, sans-serif';x.fillStyle=color;let line='';for(let ch of text){if(x.measureText(line+ch).width>1020&&line){x.fillText(line,90,y);y+=size*1.42;line=''}line+=ch}x.fillText(line,90,y);return y+size*1.42}let y=830;y=wrap('CBT / '+d.category+'  •  '+d.id,38,y,'#69ddc4','700')+35;y=wrap(d.name,86,y,'#fff','700')+25;x.fillStyle='#2b3b4d';x.fillRect(90,y,1020,3);y+=85;for(let [label,value] of [['薬効分類',d.kind],['作用機序',d.mechanism],['代表的適応',d.indication],['CBTポイント',d.point]]){y=wrap(label,38,y,label==='CBTポイント'?'#ffbc79':'#69ddc4','700')+10;y=wrap(value,55,y,'#f5f7fa')+40}c.toBlob(async blob=>{if(!blob)return;let file=new File([blob],'CBT-'+d.id+'.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},'image/jpeg',.94)};next();</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline cache:',e));});}</script></body></html>
